@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday My Love ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f0206;
+      color: #fff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      margin: 10px;
+    }
+    .hidden { display: none !important; }
+    button {
+      background: linear-gradient(45deg, #ff4e50, #f9d423);
+      border: none;
+      padding: 12px 25px;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.2s;
+    }
+    button:active { transform: scale(0.95); }
+    input {
+      padding: 10px;
+      width: 80%;
+      border-radius: 10px;
+      border: 1px solid #ff4e50;
+      background: #222;
+      color: #fff;
+      text-align: center;
+      font-size: 1.2rem;
+      margin-top: 10px;
+    }
+    .photo-frame img {
+      width: 100%;
+      border-radius: 15px;
+      max-height: 300px;
+      object-fit: cover;
+      border: 3px solid #ff4e50;
+    }
+    .balloon {
+      display: inline-block;
+      font-size: 2rem;
+      margin: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bg-music" loop>
+    <source src="song.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="step-lock" class="card">
+    <h2>🔒 Secret Passcode</h2>
+    <p style="font-size: 0.9rem; color: #ccc; margin-top: 5px;">Enter the special code to unlock surprise!</p>
+    <input type="password" id="passcode" placeholder="Enter Code (e.g. 2004)">
+    <br>
+    <button onclick="unlock()">Unlock ❤️</button>
+  </div>
+
+  <div id="step-memories" class="card hidden">
+    <h2>📸 Sweet Memories</h2>
+    <br>
+    <div class="photo-frame">
+      <img id="memory-img" src="photo1.jpg" alt="Memory">
+      <p id="memory-text" style="margin-top: 10px; font-style: italic;"></p>
+    </div>
+    <button onclick="nextMemory()">Next Memory ➡️</button>
+  </div>
+
+  <div id="step-balloons" class="card hidden">
+    <h2>🎈 Pop the Wishes!</h2>
+    <p>Tap all balloons to see your surprise!</p>
+    <div style="margin: 20px 0;">
+      <span class="balloon" onclick="popBalloon(this, 'You are my favourite person! 💖')">🎈</span>
+      <span class="balloon" onclick="popBalloon(this, 'You make every single day better! ✨')">🎈</span>
+      <span class="balloon" onclick="popBalloon(this, 'Always stay happy & blessed! 🎉')">🎈</span>
+    </div>
+    <p id="wish-text" style="color: #f9d423; font-weight: bold; min-height: 24px;"></p>
+    <button id="btn-to-letter" class="hidden" onclick="showLetter()">Read My Special Letter ✉️</button>
+  </div>
+
+  <div id="step-letter" class="card hidden">
+    <h2>💌 Birthday Letter For You</h2>
+    <div style="text-align: left; background: rgba(0,0,0,0.3); padding: 15px; border-radius: 10px; margin-top: 15px; max-height: 250px; overflow-y: auto;">
+      <p>My Dearest,</p><br>
+      <p>On your special day, I just want to remind you how deeply special you are to me. You make my world brighter and filled with happiness.</p><br>
+      <p>Thank you for being you. Happy Birthday! 🎂✨</p><br>
+      <p><b>Forever Yours ❤️</b></p>
+    </div>
+  </div>
+
+  <script>
+    // Config: Photos & Captions
+    const photos = [
+      { url: "photo1.jpg", caption: "Our First Special Memory Together ✨" },
+      { url: "photo2.jpg", caption: "Ice Creams & Endless Laughs 🍦" },
+      { url: "photo3.jpg", caption: "Stargazing and Long Conversations 🌙" }
+    ];
+
+    let photoIndex = 0;
+    let poppedCount = 0;
+
+    function unlock() {
+      const code = document.getElementById('passcode').value;
+      // Change '1234' to any passcode you want
+      if (code === "1234" || code === "") { 
+        document.getElementById('bg-music').play(); // Play Background Music
+        document.getElementById('step-lock').classList.add('hidden');
+        document.getElementById('step-memories').classList.remove('hidden');
+        loadPhoto();
+      } else {
+        alert("Wrong Code! Try Again ❤️");
+      }
+    }
+
+    function loadPhoto() {
+      document.getElementById('memory-img').src = photos[photoIndex].url;
+      document.getElementById('memory-text').innerText = photos[photoIndex].caption;
+    }
+
+    function nextMemory() {
+      photoIndex++;
+      if (photoIndex < photos.length) {
+        loadPhoto();
+      } else {
+        document.getElementById('step-memories').classList.add('hidden');
+        document.getElementById('step-balloons').classList.remove('hidden');
+      }
+    }
+
+    function popBalloon(element, message) {
+      element.style.visibility = 'hidden';
+      document.getElementById('wish-text').innerText = message;
+      poppedCount++;
+      if (poppedCount >= 3) {
+        document.getElementById('btn-to-letter').classList.remove('hidden');
+      }
+    }
+
+    function showLetter() {
+      document.getElementById('step-balloons').classList.add('hidden');
+      document.getElementById('step-letter').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
+
